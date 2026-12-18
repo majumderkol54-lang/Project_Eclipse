@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b14" />
+    <title>PROJECT ECLIPSE — Prototype 02</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" aria-label="PROJECT ECLIPSE 3D arena"></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">E</span>
+          <div>
+            <strong>PROJECT ECLIPSE</strong>
+            <small>GREATER KOLKATA // WORLD FOUNDATION</small>
+          </div>
+        </div>
+        <div class="top-status"><span class="live-dot"></span> <span id="world-time">KOLKATA 16:00</span></div>
+      </header>
+
+      <section class="hud-left panel">
+        <div class="eyebrow">PLAYER STATUS</div>
+        <div class="player-line">
+          <div class="avatar-dot">P1</div>
+          <div><strong>PLAYER 01</strong><small>WORLD TESTER</small></div>
+        </div>
+        <div class="health-label"><span>HEALTH</span><strong id="health-value">100 / 100</strong></div>
+        <div class="health-track"><div id="health-fill"></div></div>
+        <div class="status-note">Combat systems not connected yet</div>
+      </section>
+
+      <section class="hud-right panel">
+        <label for="graphics-select" class="eyebrow">GRAPHICS PRESET</label>
+        <select id="graphics-select">
+          <option value="low">Low</option>
+          <option value="standard" selected>Standard</option>
+          <option value="high">High</option>
+          <option value="ultra">Ultra</option>
+        </select>
+        <div id="graphics-description" class="status-note">Balanced quality and performance</div>
+        <div class="fps-row"><span>FRAME RATE</span><strong id="fps-value">-- FPS</strong></div>
+      </section>
+
+      <div class="crosshair" aria-hidden="true"><span></span><i></i></div>
+
+      <div class="bottom-hint">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+        <span><kbd>SPACE</kbd> JUMP</span>
+        <span><kbd>SHIFT</kbd> SPRINT</span>
+        <span><kbd>E</kbd> ENTER / EXIT VEHICLE</span>
+        <span><kbd>DRAG</kbd> CAMERA</span>
+      </div>
+
+      <div class="center-toast" id="toast">PROJECT ECLIPSE // GREATER KOLKATA WORLD INITIALISED</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
