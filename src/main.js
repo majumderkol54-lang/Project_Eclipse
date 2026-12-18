@@ -1,3 +1,4 @@
+import './style.css';
 import * as THREE from 'three';
 import { buildKolkata } from './world.js';
 import { createHero } from './hero.js';
