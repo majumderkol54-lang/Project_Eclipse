@@ -64,12 +64,12 @@ function drawOSM(T,root,elements){
     roadCount++;
    }
   }
-  if(e.tags?.building&&buildingCount<18000){const poly=p;if(poly.length<4)continue;const xs=poly.map(v=>v.x),zs=poly.map(v=>v.z),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...zs)-Math.min(...zs);if(w<3||d<3||w>300||d>300)continue;
+  if(e.tags?.building&&buildingCount<10000){const poly=p;if(poly.length<4)continue;const xs=poly.map(v=>v.x),zs=poly.map(v=>v.z),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...zs)-Math.min(...zs);if(w<3||d<3||w>300||d>300)continue;
    const shape=new T.Shape();shape.moveTo(poly[0].x,poly[0].z);for(let i=1;i<poly.length;i++)shape.lineTo(poly[i].x,poly[i].z);shape.closePath();
    const lv=Number.parseFloat(e.tags['building:levels']||'');const h=Math.max(5,Math.min(155,lv?lv*3.25:(e.tags.building==='commercial'?27:12)));
    const geo=new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});geo.rotateX(-Math.PI/2);
    const color=e.tags.building==='commercial'?0x788d99:e.tags.building==='industrial'?0x77766d:0xb0a18c;
-   const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.83,metalness:.08}));mesh.position.y=.2;mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);buildingCount++;
+   const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.83,metalness:.08}));mesh.position.y=h+.2;mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);buildingCount++;
   }
   if(e.tags?.leisure==='park'||e.tags?.landuse==='grass'){addPolygon(T,root,p,0x426b4c,.12)}
   if(e.tags?.natural==='water'||e.tags?.waterway){addPolygon(T,root,p,0x397c91,.08)}
